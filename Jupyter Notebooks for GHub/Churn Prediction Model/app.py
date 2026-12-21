@@ -1,13 +1,18 @@
 import joblib
 import pandas as pd
 import streamlit as st
+from pathlib import Path
+import sys
+
+
 
 st.set_page_config(page_title="Churn Prediction App")
+MODEL_PATH = Path(__file__).parent / "churn_model.pkl"
 
 
 @st.cache_resource
 def load_artifact():
-    return joblib.load("churn_model.pkl")
+    return joblib.load(MODEL_PATH)
 
 
 artifact = load_artifact()
